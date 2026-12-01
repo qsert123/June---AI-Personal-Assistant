@@ -1,0 +1,35 @@
+# JUNE — Local MCP Assistant configuration
+# Allowed folders for file access (block system & credential folders)
+allowed_folders:
+  - ~\Documents
+  - ~\Desktop
+  - ~\Downloads
+
+blocked_parts:
+  - AppData
+  - Windows
+  - Program Files
+  - .ssh
+  - .git
+  - node_modules
+
+# Tools that require explicit user confirmation before execution
+confirm_tools:
+  - send_mail
+  - reply_mail
+  - delete_file
+  - overwrite_file
+
+# Safety
+treat_content_as_untrusted: true
+audit_log: ~/.june/audit.log
+
+# LLM
+model: qwen2.5:7b
+embedding_model: nomic-embed-text
+
+# Timezone reminder (set your local TZ, e.g. "Asia/Kolkata" or "US/Eastern")
+timezone: local
+
+# Auto-start
+auto_start: true
