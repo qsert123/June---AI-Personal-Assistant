@@ -79,8 +79,14 @@ async def main():
                                          "content": "User denied this action."})
                             audit_log(name, args, "USER_DENIED", False)
                             continue
-                    result = await route[name].call_tool(name, args)
-                    text = "\n".join(c.text for c in result.content if hasattr(c, "text"))
+                    try:
+                        session = route.get(name)
+                        if session is None:
+                            raise LookupError(f"unknown tool '{name}'")
+                        result = await session.call_tool(name, args)
+                        text = "\n".join(c.text for c in result.content if hasattr(c, "text"))
+                    except Exception as e:
+                        text = f"ERROR: {e}"
                     print(f"  [tool] {name} -> {text[:120]}")
                     msgs.append({"role": "tool", "tool_name": name, "content": text})
                     audit_log(name, args, text, confirmed)
